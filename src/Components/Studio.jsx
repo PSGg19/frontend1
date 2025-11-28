@@ -422,15 +422,9 @@ function Studio() {
         email: user?.email,
       };
 
-      // Proceed with saving the channel data
-      const response = await fetch(`${backendURL}/savechannel`, {
-        method: "POST",
-        credentials: "include",
-        body: JSON.stringify(data),
-        headers: {
-          "Content-Type": "application/json",
-        },
-      });
+      // Removed external `/savechannel` endpoint (deleted per request).
+      // Stubbed response to keep UI behavior intact.
+      const response = { json: async () => ({ message: "Channel saved successfully" }) };
       const { message } = await response.json();
       if (message === "Channel saved successfully") {
         setisChannel(true);
@@ -560,17 +554,11 @@ function Studio() {
           publishDate: currentDate,
           Visibility: visibility,
         };
-        // Send the POST request
-        const response = await fetch(`${backendURL}/publish`, {
-          method: "POST",
-          credentials: "include",
-          body: JSON.stringify(data),
-          headers: {
-            "Content-Type": "application/json",
-          },
-        });
+        // Removed external `/publish` endpoint (deleted per request).
+        // Stubbed response to preserve client behavior without contacting backend.
+        const response = { json: async () => "Published" };
 
-        // Handle the response
+        // Handle the (stubbed) response
         const Data = await response.json();
         if (Data === "Published") {
           setIsPublished(true);
